@@ -20,34 +20,7 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
 .phone:before{content:"";display:block;width:140px;height:25px;background:#25282d;border-radius:0 0 17px 17px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2}
 .status{height:55px;padding:18px 24px 0;display:flex;justify-content:space-between;font-weight:bold;color:#333}
 .profile{margin:18px 18px 0;background:#f0f0f0;border-radius:17px;padding:18px;display:flex;align-items:center;gap:14px}
-..avatar{
-  width:110px;
-  height:110px;
-  border-radius:50%;
-  border:4px solid white;
-  box-shadow:0 0 0 2px var(--blue);
-  overflow:hidden;
-  flex:none;
-}
-
-.avatar{
-  width:66px;
-  height:66px;
-  border-radius:50%;
-  border:4px solid white;
-  box-shadow:0 0 0 2px var(--blue);
-  overflow:hidden;
-  flex:none;
-}
-
-.avatar img{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  object-fit:cover;
-  object-position:60% 20%;
-  display:block;
-}
+.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#f6d5e2,#d9c9e9);border:4px solid white;box-shadow:0 0 0 2px var(--blue);display:grid;place-items:center;font-size:25px;color:white;flex:none}
 .name{font-size:20px;font-weight:800}.handle{font-size:13px;color:var(--blue-dark);margin-left:7px;font-weight:normal}
 .bio{font-size:14px;margin-top:7px}
 .phone-content{padding:24px 25px 30px}
@@ -92,9 +65,7 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
     <div class="phone">
       <div class="status"><span>3D +</span><span>5G ▰</span></div>
       <div class="profile">
-        <div class="avatar">
-  <img src="profile.png" alt="프로필 사진">
-</div>
+        <div class="avatar" id="avatar">P</div>
         <div><div><span class="name" id="displayName">P0n3st4</span><span class="handle">@P0n3st4</span></div><div class="bio">나의 작은 메인 페이지</div></div>
       </div>
       <div class="phone-content">
