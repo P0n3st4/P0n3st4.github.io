@@ -411,8 +411,8 @@ flex-shrink:0;
         <nav class="sidebar">
           <h4>m3owsc4rada</h4><button class="side-link" data-page="profile">ABOUT ME</button><button class="side-link" data-page="likes">MORE</button>
           <h4 style="margin-top:22px">Archive</h4>
-<button class="side-link" data-page="gallery">Commission</button>
-<button class="side-link" data-page="links">Links</button>
+<button class="side-link" data-page="gallery">COMMISSION</button>
+<button class="side-link" data-page="links">LINKS</button>
 <button class="side-link" data-page="notice">ETC.</button>
         </nav>
         <article class="content" id="content">
@@ -435,6 +435,15 @@ const pages={
  notice:{title:"Notice",sub:"Please read",desc:"교류 시 주의사항, 지뢰, 안내 사항 등을 적어 두는 공간입니다.",hero:"PLEASE CHECK",cards:[["CAUTION","주의사항을 적어 주세요."],["CONTACT","연락 방법을 적어 주세요."]]}
 };
 function showPage(key){
+  if(key === "notice"){
+  document.getElementById("content").innerHTML = "";
+
+  document.querySelectorAll(".pill,.side-link").forEach(b =>
+    b.classList.toggle("active",b.dataset.page === key)
+  );
+
+  return;
+}
   if(key === "home"){
   document.getElementById("content").innerHTML = `
     <div class="home-panel">
