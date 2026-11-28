@@ -267,6 +267,43 @@ flex-shrink:0;
   padding:22px 16px;
   margin-bottom:32px;
 }
+.account-panel{
+  background:#fbe8ef;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px;
+  color:#17151b;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.profile-warning{
+  color:#d93636;
+  font-size:20px;
+  font-weight:700;
+  line-height:1.6;
+  margin-bottom:26px;
+}
+
+.account-section{
+  border-top:1px solid #e8b7ca;
+  padding-top:20px;
+  margin-top:24px;
+}
+
+.account-section h3{
+  font-size:17px;
+  font-weight:700;
+  margin:0 0 14px;
+}
+
+.account-section p{
+  margin:0 0 18px;
+}
+
+.account-section p:last-child{
+  margin-bottom:0;
+}
 </style>
 </head>
 <body>
@@ -346,6 +383,55 @@ const pages={
  notice:{title:"Notice",sub:"Please read",desc:"교류 시 주의사항, 지뢰, 안내 사항 등을 적어 두는 공간입니다.",hero:"PLEASE CHECK",cards:[["CAUTION","주의사항을 적어 주세요."],["CONTACT","연락 방법을 적어 주세요."]]}
 };
 function showPage(key){
+  if(key === "profile"){
+  document.getElementById("content").innerHTML = `
+    <div class="account-panel">
+
+      <div class="profile-warning">
+        해당 계정은 별도의 주의 문구를 필요로 하시는 분과의 교류를 거절합니다
+      </div>
+
+      <div class="account-section">
+        <h3>01 · 계정 성향</h3>
+
+        <p>
+          읍살, 읍해 언급<br>
+          사진은 계정 내 소중한 사람이 있어서 거의 X 이지만<br>
+          정말 드물게 새벽에 올렸다 지우는 정도는 있습니다
+        </p>
+
+        <p>미성년자 범법 행위 소비 및 언급</p>
+
+        <p>신고 및 참견 정중히 사양합니다</p>
+      </div>
+
+      <div class="account-section">
+        <h3>02 · 교류 성향</h3>
+
+        <p>
+          교류 빈도에 크게 연연하지 않습니다<br>
+          멘션 스루 잦습니다
+        </p>
+      </div>
+
+      <div class="account-section">
+        <h3>03 · ETC</h3>
+
+        <p>
+          상호간의 자유로운 계정 사용을 존중합니다<br>
+          성향이 맞지 않을 경우 블블로 편히 정리해 주세요
+        </p>
+      </div>
+
+    </div>
+  `;
+
+  document.querySelectorAll(".pill,.side-link").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === key)
+  );
+
+  return;
+}
   if(key === "gallery"){
   document.getElementById("content").innerHTML=`
     <div class="content-head">
