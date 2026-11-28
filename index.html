@@ -16,7 +16,7 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
  background-size:26px 26px}
 .page{width:min(1440px,96vw);min-height:100vh;margin:auto;display:grid;grid-template-columns:430px minmax(560px,1fr);gap:28px;align-items:center;padding:28px 0}
 .phone-wrap{display:flex;justify-content:center;position:sticky;top:22px}
-.phone{width:390px;min-height:650px;border:10px solid #25282d;border-radius:48px;background:#fdfdfd;box-shadow:0 8px 22px #42546b55,inset 0 0 0 2px #777;overflow:hidden;position:relative}
+.phone{width:390px;min-height:730px;border:10px solid #25282d;border-radius:48px;background:#fdfdfd;box-shadow:0 8px 22px #42546b55,inset 0 0 0 2px #777;overflow:hidden;position:relative}
 .phone:before{content:"";display:block;width:140px;height:25px;background:#25282d;border-radius:0 0 17px 17px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2}
 .status{height:55px;padding:18px 24px 0;display:flex;justify-content:space-between;font-weight:bold;color:#333}
 .profile{margin:18px 18px 0;background:#f0f0f0;border-radius:17px;padding:18px;display:flex;align-items:center;gap:14px}
@@ -24,7 +24,7 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
 .name{font-size:24px;font-weight:800;color:#17151b}.handle{font-size:13px;color:var(--blue-dark);margin-left:7px;font-weight:normal}
 .bio{font-size:15px;color:#888888;margin-top:6px}
 .phone-content{padding:24px 25px 30px}
-.group{margin:0 0 36px}
+.group{margin:0 0 44px}
 .group h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
 .group h3:before{content:"";width:8px;height:8px;background:var(--blue-dark);border-radius:50%}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
@@ -241,6 +241,10 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
   height:5px;
   background:#25282d;
   border-radius:10px;
+}
+.profile{
+  padding:22px 16px;
+  margin-bottom:32px;
 }
 </style>
 </head>
