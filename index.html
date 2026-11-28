@@ -143,6 +143,48 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
   background:#fbe8ef;
   border-color:#f0a9c3;
 }
+.link-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  min-height:85px;
+  padding:16px 45px 16px 20px;
+}
+
+.link-icon{
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+}
+
+.at-icon{
+  font-size:36px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#f0a9c3;
+}
+
+.link-text{
+  flex:1;
+}
+
+.link-item b{
+  font-size:22px;
+  font-weight:800;
+}
+
+.link-item small{
+  font-size:13px;
+  color:#888;
+  margin-top:4px;
+}
+
+.link-item::after{
+  top:50%;
+  transform:translateY(-50%);
+}
 </style>
 </head>
 <body>
@@ -226,13 +268,21 @@ function showPage(key){
     <div class="links-panel">
 
       <a class="link-item" href="https://www.youtube.com/@i1oisoi1_15" target="_blank" rel="noopener noreferrer">
-        <b>YouTube</b>
-        <small>YOUTUBE</small>
+       <svg class="link-icon" viewBox="0 0 48 48">
+  <rect x="2" y="9" width="44" height="30" rx="9" fill="#f0a9c3"/>
+  <path d="M19 16 L33 24 L19 32 Z" fill="white"/>
+</svg>
+<div class="link-text">
+  <b>YOUTUBE</b>
+</div>
       </a>
 
       <a class="link-item" href="https://x.com/hamloversociety" target="_blank" rel="noopener noreferrer">
-        <b>Eternal Return</b>
-        <small>X / TWITTER</small>
+        <span class="link-icon at-icon">@</span>
+<div class="link-text">
+  <b>X / TWITTER</b>
+  <small>이터널리턴 공계</small>
+</div>
       </a>
 
     </div>
