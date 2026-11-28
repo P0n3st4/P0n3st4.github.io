@@ -99,6 +99,50 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
   border-color:var(--blue);
   color:white;
 }
+.links-panel{
+  background:#fff3f7;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  display:grid;
+  gap:12px;
+}
+
+.link-item{
+  display:block;
+  position:relative;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  text-decoration:none;
+  color:#17151b;
+  transition:.2s;
+}
+
+.link-item b{
+  display:block;
+  font-size:15px;
+}
+
+.link-item small{
+  display:block;
+  color:#888;
+  margin-top:5px;
+}
+
+.link-item::after{
+  content:"↗";
+  position:absolute;
+  right:18px;
+  top:20px;
+  color:#c77b9c;
+}
+
+.link-item:hover{
+  background:#fbe8ef;
+  border-color:#f0a9c3;
+}
 </style>
 </head>
 <body>
@@ -136,8 +180,8 @@ body{margin:0;font-family:var(--font);color:var(--ink);background-color:#fff1f6;
         <div class="group">
   <h3>아카이브</h3>
   <div class="pills">
-    <button class="pill" data-page="gallery">커미션</button>
-    <button class="pill" data-page="links">링크</button>
+    <button class="pill" data-page="gallery">COMMISSION</button>
+    <button class="pill" data-page="links">LINKS</button>
     <button class="pill" data-page="notice">ETC.</button>
   </div>
 </div>
@@ -177,6 +221,25 @@ const pages={
  notice:{title:"Notice",sub:"Please read",desc:"교류 시 주의사항, 지뢰, 안내 사항 등을 적어 두는 공간입니다.",hero:"PLEASE CHECK",cards:[["CAUTION","주의사항을 적어 주세요."],["CONTACT","연락 방법을 적어 주세요."]]}
 };
 function showPage(key){
+  if(key === "links"){
+  document.getElementById("content").innerHTML=`
+    <div class="links-panel">
+
+      <a class="link-item" href="https://www.youtube.com/@i1oisoi1_15" target="_blank" rel="noopener noreferrer">
+        <b>YouTube</b>
+        <small>YOUTUBE</small>
+      </a>
+
+      <a class="link-item" href="https://x.com/hamloversociety" target="_blank" rel="noopener noreferrer">
+        <b>Eternal Return</b>
+        <small>X / TWITTER</small>
+      </a>
+
+    </div>
+  `;
+  document.querySelectorAll(".pill,.side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+  return;
+}
  const p=pages[key]; if(!p)return;
  if(key==="likes"){
  document.getElementById("content").innerHTML=`<div class="genre-panel">
