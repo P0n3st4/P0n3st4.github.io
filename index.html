@@ -279,10 +279,18 @@ flex-shrink:0;
 
 .profile-warning{
   color:#d93636;
-  font-size:20px;
+  font-size:24px;
   font-weight:700;
-  line-height:1.6;
-  margin-bottom:26px;
+  line-height:1.5;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.warning-icon{
+  width:26px;
+  height:26px;
+  vertical-align:middle;
+  margin-right:5px;
 }
 
 .account-section{
@@ -404,9 +412,16 @@ function showPage(key){
     <div class="account-panel">
 
       <div class="profile-warning">
+  <svg class="warning-icon" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round">
+    <path d="M10.3 3.9L2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+    <path d="M12 9v4"/>
+    <path d="M12 17h.01"/>
+  </svg>
   해당 계정은 별도의 주의 문구를 필요로 하시는 분과의 교류를 거절합니다
 </div>
-
 <div class="account-intro">
   <div class="account-intro-name">
     지민, 가영, 일오, 시로 등 · · ·
