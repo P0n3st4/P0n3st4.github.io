@@ -328,6 +328,33 @@ flex-shrink:0;
   font-size:13px;
   color:#746b75;
 }
+.home-panel{
+  text-align:center;
+  padding:25px 0;
+}
+
+.home-title{
+  font-size:32px;
+  font-weight:700;
+  color:#17151b;
+  margin:0 0 30px;
+}
+
+
+.home-image{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  border:1px solid var(--line);
+  image-rendering:auto;
+}
+
+.home-message{
+  font-size:14px;
+  color:#746b75;
+  margin-top:25px;
+}
 </style>
 </head>
 <body>
@@ -407,6 +434,29 @@ const pages={
  notice:{title:"Notice",sub:"Please read",desc:"교류 시 주의사항, 지뢰, 안내 사항 등을 적어 두는 공간입니다.",hero:"PLEASE CHECK",cards:[["CAUTION","주의사항을 적어 주세요."],["CONTACT","연락 방법을 적어 주세요."]]}
 };
 function showPage(key){
+  if(key === "home"){
+  document.getElementById("content").innerHTML = `
+    <div class="home-panel">
+
+      <h1 class="home-title">
+        Welcome!
+      </h1>
+
+      <img class="home-image" src="welcome.png">
+
+      <div class="home-message">
+        방문해 주셔서 감사합니다 · · · ♡
+      </div>
+
+    </div>
+  `;
+
+  document.querySelectorAll(".pill,.side-link").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  return;
+}
   if(key === "profile"){
   document.getElementById("content").innerHTML = `
     <div class="account-panel">
@@ -555,6 +605,7 @@ function showPage(key){
  document.querySelectorAll(".pill,.side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  showPage("home");
 </script>
 
 <script>
