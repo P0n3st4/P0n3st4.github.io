@@ -385,9 +385,9 @@ flex-shrink:0;
 .favorites{overflow-wrap:anywhere}
 .favorites h2,.favorites p{display:flex;align-items:baseline;gap:9px;margin:0}
 .favorites h2{font-size:17px;letter-spacing:1px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.favorites h2::before,.favorites p::before{content:"♡";color:#e487aa;font-size:16px;font-weight:400}
+.favorites h2::before{content:"♡";color:#e487aa;font-size:16px;font-weight:400}
 .favorites h3{margin:24px 0 10px;font-size:12px;letter-spacing:1.2px;color:var(--muted)}
-.favorites section+section{margin-top:22px;border-top:1px solid var(--line)}
+.favorites section+section{margin-top:32px}
 .favorites p{padding:7px 0;font-size:15px;line-height:1.5}
 .favorites strong{color:#111;word-break:keep-all}
 .favorites small{font-size:12px;color:#777}
@@ -467,7 +467,7 @@ flex-shrink:0;
     <div class="footer">© P0n3st4 · Personal Homepage</div>
   </section>
 </main>
-<script src="favorites.js"></script>
+<script src="favorites.js?v=2"></script>
 <script>
 const pages={
  favorites:{title:"FAVORITES"},
@@ -493,8 +493,8 @@ function renderFavorites(title){
     section.setAttribute("aria-label", category);
     panel.append(section);
     add(section, "h3", game || category);
-    for(const {status, team, name} of people){
-      const affiliation = [status, team].filter(Boolean).join(" ");
+    for(const {status, team, name, role} of people){
+      const affiliation = role || [status, team].filter(Boolean).join(" ");
       const row = add(section, "p", "");
       add(row, "strong", name);
       if(affiliation) add(row, "small", affiliation);
