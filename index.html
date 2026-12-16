@@ -381,12 +381,19 @@ flex-shrink:0;
 .genre-panel .pokemon-party figcaption{
   font-size:15px;
 }
-.favorites .genre-section:last-child{margin-bottom:0}
-.favorites h4{font-size:14px;margin:16px 0 6px;color:var(--muted)}
-.favorites strong{color:var(--ink);word-break:keep-all}
+.side-link:is([data-page="likes"],[data-page="favorites"]).active{color:var(--blue-dark);font-weight:bold}
+.favorites{overflow-wrap:anywhere}
+.favorites h2,.favorites p{display:flex;align-items:baseline;gap:9px;margin:0}
+.favorites h2{font-size:17px;letter-spacing:1px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.favorites h2::before,.favorites p::before{content:"♡";color:var(--blue-dark);font-size:16px;font-weight:400}
+.favorites h3{margin:24px 0 10px;font-size:12px;letter-spacing:1.2px;color:var(--muted)}
+.favorites section+section{margin-top:22px;border-top:1px solid var(--line)}
+.favorites p{padding:7px 0;font-size:15px;line-height:1.5}
+.favorites strong{color:#111;word-break:keep-all}
+.favorites small{font-size:12px;color:#777}
 @media(max-width:680px){
   .page:has(.favorites){grid-template-columns:minmax(0,1fr)}
-  .favorites{padding:16px}
+  .genre-buttons .pill{padding-inline:10px}
 }
 </style>
 </head>
@@ -420,15 +427,15 @@ flex-shrink:0;
         </div><div class="note">일상 사담 多 / 게임 언급 多 / 우울트 잦음</div></div>
         <div class="group">
   <h3>언급 장르</h3>
-  <div class="pills">
+  <div class="pills genre-buttons">
     <button class="pill more" data-page="likes">MORE ↗</button>
+    <button class="pill" data-page="favorites">FAVORITES</button>
   </div>
 </div>
         <div class="group">
   <h3>아카이브</h3>
   <div class="pills">
     <button class="pill" data-page="gallery">COMMISSION</button>
-    <button class="pill" data-page="favorites">FAVORITES</button>
     <button class="pill" data-page="links">LINKS</button>
     <button class="pill" data-page="notice">ETC.</button>
   </div>
@@ -443,9 +450,9 @@ flex-shrink:0;
       <div class="window">
         <nav class="sidebar">
           <h4>m3owsc4rada</h4><button class="side-link" data-page="profile">ABOUT ME</button><button class="side-link" data-page="likes">MORE</button>
+<button class="side-link" data-page="favorites">FAVORITES</button>
           <h4 style="margin-top:22px">Archive</h4>
 <button class="side-link" data-page="gallery">COMMISSION</button>
-<button class="side-link" data-page="favorites">FAVORITES</button>
 <button class="side-link" data-page="links">LINKS</button>
 <button class="side-link" data-page="notice">ETC.</button>
         </nav>
@@ -472,7 +479,7 @@ const pages={
 };
 function renderFavorites(title){
   const panel = document.createElement("div");
-  panel.className = "genre-panel favorites";
+  panel.className = "favorites";
   function add(parent, tag, text){
     const element = document.createElement(tag);
     element.textContent = text;
@@ -480,22 +487,17 @@ function renderFavorites(title){
     return element;
   }
   add(panel, "h2", title);
-  const sections = new Map();
   for(const {category, game, people} of favorites){
     if(!people.length) continue;
-    if(!sections.has(category)){
-      const section = document.createElement("section");
-      section.className = "genre-section";
-      add(section, "h3", category);
-      panel.append(section);
-      sections.set(category, section);
-    }
-    const section = sections.get(category);
-    if(game) add(section, "h4", game);
+    const section = document.createElement("section");
+    section.setAttribute("aria-label", category);
+    panel.append(section);
+    add(section, "h3", game || category);
     for(const {status, team, name} of people){
       const affiliation = [status, team].filter(Boolean).join(" ");
-      const row = add(section, "p", affiliation ? affiliation + " · " : "");
+      const row = add(section, "p", "");
       add(row, "strong", name);
+      if(affiliation) add(row, "small", affiliation);
     }
   }
   document.getElementById("content").replaceChildren(panel);
