@@ -1,7 +1,7 @@
 const favorites = [
   {
     category: "ESPORTS",
-    game: "OVERWATCH",
+    group: "OVERWATCH",
     people: [
       { status: "前", team: "New Era", name: "룰러" },
       { status: "前", team: "Team Diamond", name: "분조" },
@@ -12,12 +12,35 @@ const favorites = [
   },
   {
     category: "ESPORTS",
-    game: "ETERNAL RETURN",
+    group: "ETERNAL RETURN",
     people: [
       { status: "現", team: "대구 가디언즈", name: "짱이" }
     ]
   },
-  // 다른 게임은 위 그룹을 복사해 game과 people을 변경하세요.
-  // 버튜버는 people에 { name: "이름" }만 넣어도 됩니다.
-  { category: "VTUBER", people: [] }
+  // 같은 category의 그룹은 함께 표시됩니다. note는 선택 사항입니다.
+  {
+    category: "VTUBER & STREAMER",
+    group: "hololive",
+    people: [
+      { name: "라플라스 다크니스" },
+      { name: "카자마 이로하" }
+    ],
+    note: "holoX"
+  },
+  {
+    category: "VTUBER & STREAMER",
+    group: "Crazy Raccoon",
+    people: [
+      { name: "셀리" },
+      { name: "문도" }
+    ]
+  },
+  {
+    category: "VTUBER & STREAMER",
+    group: "VSPO!",
+    people: [
+      { name: "네코타 츠나" },
+      { name: "타치바나 히나노" }
+    ]
+  }
 ];
