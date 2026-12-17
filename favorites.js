@@ -4,10 +4,10 @@ const favorites = [
     group: "OVERWATCH",
     people: [
       { name: "RULER", realName: "김이건", status: "前", team: "New Era" },
-      { name: "Bunzo", realName: "김태현", status: "前", team: "Team Diamond" },
+      { name: "BoonJo", realName: "김태현", status: "前", team: "Team Diamond" },
       { name: "JunBin", realName: "박준빈", status: "現", team: "Crazy Raccoon" },
-      { name: "FordCarry", realName: "소현서", status: "前", team: "99DIVINE" },
-      { name: "Mellya", realName: "이동진", role: "스트리머" }
+      { name: "FodCarry", realName: "소현서", status: "前", team: "99DIVINE" },
+      { name: "Melya", realName: "이동진", role: "스트리머" }
     ]
   },
   {
@@ -25,14 +25,14 @@ const favorites = [
       { name: "라플라스 다크니스" },
       { name: "카자마 이로하" }
     ],
-    note: "holoX"
+    note: "- holoX"
   },
   {
     category: "VTUBER & STREAMER",
     group: "Crazy Raccoon",
     people: [
-      { name: "셀리" },
-      { name: "문도" }
+      { name: "Selly" },
+      { name: "Mondo" }
     ]
   },
   {
