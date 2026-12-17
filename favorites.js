@@ -3,11 +3,11 @@ const favorites = [
     category: "ESPORTS",
     group: "OVERWATCH",
     people: [
-      { name: "RULER", realName: "김이건", status: "前", team: "New Era" },
       { name: "BoonJo", realName: "김태현", status: "前", team: "Team Diamond" },
       { name: "JunBin", realName: "박준빈", status: "現", team: "Crazy Raccoon" },
       { name: "FodCarry", realName: "소현서", status: "前", team: "99DIVINE" },
-      { name: "Melya", realName: "이동진", role: "스트리머" }
+      { name: "RULER", realName: "김이건", status: "前", team: "New Era" },
+      { name: "Mellya", realName: "이동진", role: "스트리머" }
     ]
   },
   {
